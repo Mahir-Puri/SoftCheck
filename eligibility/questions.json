@@ -1,0 +1,89 @@
+{
+  "faculties": [
+    {
+      "id": "business",
+      "label": "Business (Gustavson)",
+      "programs": [
+        { "id": "bcom", "label": "Bachelor of Commerce" },
+        { "id": "other", "label": "Another program in this faculty" }
+      ]
+    },
+    {
+      "id": "education",
+      "label": "Education",
+      "programs": [
+        { "id": "education_elementary", "label": "Education, elementary" },
+        { "id": "education_secondary", "label": "Education, secondary" },
+        { "id": "other", "label": "Another program in this faculty" }
+      ]
+    },
+    {
+      "id": "engineering_cs",
+      "label": "Engineering and Computer Science",
+      "programs": [
+        { "id": "biomedical_engineering", "label": "Biomedical Engineering" },
+        { "id": "civil_engineering", "label": "Civil Engineering" },
+        { "id": "computer_engineering", "label": "Computer Engineering" },
+        { "id": "computer_science", "label": "Computer Science" },
+        { "id": "electrical_engineering", "label": "Electrical Engineering" },
+        { "id": "mechanical_engineering", "label": "Mechanical Engineering" },
+        { "id": "software_engineering", "label": "Software Engineering" },
+        { "id": "other", "label": "Another program in this faculty" }
+      ]
+    },
+    {
+      "id": "fine_arts",
+      "label": "Fine Arts",
+      "programs": [
+        { "id": "music", "label": "Music" },
+        { "id": "theatre", "label": "Theatre" },
+        { "id": "visual_arts", "label": "Visual Arts" },
+        { "id": "writing", "label": "Writing" },
+        { "id": "other", "label": "Another program in this faculty" }
+      ]
+    },
+    {
+      "id": "health",
+      "label": "Health",
+      "programs": [
+        { "id": "health_information_science", "label": "Health Information Science" },
+        { "id": "kinesiology", "label": "Kinesiology" },
+        { "id": "nursing", "label": "Nursing" },
+        { "id": "social_work", "label": "Social Work" },
+        { "id": "other", "label": "Another program in this faculty" }
+      ]
+    },
+    {
+      "id": "humanities",
+      "label": "Humanities",
+      "programs": [
+        { "id": "english", "label": "English" },
+        { "id": "history", "label": "History" },
+        { "id": "philosophy", "label": "Philosophy" },
+        { "id": "other", "label": "Another program in this faculty" }
+      ]
+    },
+    {
+      "id": "science",
+      "label": "Science",
+      "programs": [
+        { "id": "biology", "label": "Biology" },
+        { "id": "chemistry", "label": "Chemistry" },
+        { "id": "mathematics", "label": "Mathematics and Statistics" },
+        { "id": "physics", "label": "Physics and Astronomy" },
+        { "id": "other", "label": "Another program in this faculty" }
+      ]
+    },
+    {
+      "id": "social_sciences",
+      "label": "Social Sciences",
+      "programs": [
+        { "id": "economics", "label": "Economics" },
+        { "id": "political_science", "label": "Political Science" },
+        { "id": "psychology", "label": "Psychology" },
+        { "id": "sociology", "label": "Sociology" },
+        { "id": "other", "label": "Another program in this faculty" }
+      ]
+    }
+  ]
+}
