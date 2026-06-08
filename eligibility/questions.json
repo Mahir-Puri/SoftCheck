@@ -85,5 +85,28 @@
         { "id": "other", "label": "Another program in this faculty" }
       ]
     }
+  ],
+  "years": [
+    { "id": "1", "label": "First year" },
+    { "id": "2", "label": "Second year" },
+    { "id": "3", "label": "Third year" },
+    { "id": "4", "label": "Fourth year" },
+    { "id": "5_plus", "label": "Fifth year or later" }
+  ],
+  "gpaRanges": [
+    { "id": "below_2", "label": "Below 2.0", "low": 0, "high": 1.9 },
+    { "id": "2_to_3", "label": "2.0 to 3.9", "low": 2.0, "high": 3.9 },
+    { "id": "4_to_5", "label": "4.0 to 5.4", "low": 4.0, "high": 5.4 },
+    { "id": "5_5_to_6", "label": "5.5 to 6.9", "low": 5.5, "high": 6.9 },
+    { "id": "7_to_9", "label": "7.0 to 9.0", "low": 7.0, "high": 9.0 },
+    { "id": "none", "label": "I don't have a UVic GPA yet", "unknown": true }
+  ],
+  "residency": [
+    { "id": "domestic", "label": "Domestic (Canadian citizen or permanent resident)" },
+    { "id": "international", "label": "International" }
+  ],
+  "enrolment": [
+    { "id": "full_time", "label": "Full-time" },
+    { "id": "part_time", "label": "Part-time" }
   ]
 }
