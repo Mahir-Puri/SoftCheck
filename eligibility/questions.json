@@ -108,5 +108,16 @@
   "enrolment": [
     { "id": "full_time", "label": "Full-time" },
     { "id": "part_time", "label": "Part-time" }
+  ],
+  "optional": [
+    { "id": "financial_need", "label": "Do you have financial need?" },
+    { "id": "max_student_loans", "label": "Do you get the maximum full-time Canadian government student loans and grants?" },
+    { "id": "new_to_uvic", "label": "Are you new to UVic (not yet started classes)?" },
+    { "id": "community_involvement", "label": "Are you active in volunteering, or in campus or community organizations?" },
+    { "id": "pays_child_care", "label": "Do you pay for child care?" },
+    { "id": "single_parent_caregiver", "label": "Are you a single parent and the primary caregiver of a child?" },
+    { "id": "woman", "label": "Do you identify as a woman?" },
+    { "id": "bc_born_raised", "label": "Were you born and raised in B.C.?" },
+    { "id": "north_island_high_school", "label": "Did you go to high school on Vancouver Island in Campbell River or north of it?" }
   ]
 }
