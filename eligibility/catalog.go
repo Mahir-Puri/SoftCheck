@@ -76,3 +76,41 @@ func (catalog Catalog) gpaRange(id string) (GPARange, bool) {
 	}
 	return GPARange{}, false
 }
+
+// facultyOptions returns the faculties as plain choices, so they can be
+// checked the same way as every other list.
+func (catalog Catalog) facultyOptions() []Option {
+	options := make([]Option, 0, len(catalog.Faculties))
+	for _, faculty := range catalog.Faculties {
+		options = append(options, Option{ID: faculty.ID, Label: faculty.Label})
+	}
+	return options
+}
+
+// programOptions returns the programs of every faculty together. Rules name a
+// program without its faculty, so they are checked against this list.
+func (catalog Catalog) programOptions() []Option {
+	options := []Option{}
+	for _, faculty := range catalog.Faculties {
+		options = append(options, faculty.Programs...)
+	}
+	return options
+}
+
+// fieldOptions returns the allowed values for a field that a "one_of" rule
+// can test. The second result is false for any other field name.
+func (catalog Catalog) fieldOptions(field string) ([]Option, bool) {
+	switch field {
+	case "faculty":
+		return catalog.facultyOptions(), true
+	case "program":
+		return catalog.programOptions(), true
+	case "year":
+		return catalog.Years, true
+	case "residency":
+		return catalog.Residency, true
+	case "enrolment":
+		return catalog.Enrolment, true
+	}
+	return nil, false
+}
