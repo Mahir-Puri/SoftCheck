@@ -99,3 +99,34 @@ func TestRuleEvaluate(t *testing.T) {
 		})
 	}
 }
+
+// TestRuleValidate covers the data mistakes that must stop the program from
+// loading, one per rule kind.
+func TestRuleValidate(t *testing.T) {
+	tests := []struct {
+		name  string
+		rule  Rule
+		valid bool
+	}{
+		{"good one_of", Rule{Kind: "one_of", Field: "year", Values: []string{"1"}, Requirement: "x"}, true},
+		{"good min_gpa at 9", Rule{Kind: "min_gpa", Minimum: 9, Requirement: "x"}, true},
+		{"good yes", Rule{Kind: "yes", Question: "need", Requirement: "x"}, true},
+		{"no requirement text", Rule{Kind: "yes", Question: "need"}, false},
+		{"unknown kind", Rule{Kind: "max_gpa", Requirement: "x"}, false},
+		{"unknown field", Rule{Kind: "one_of", Field: "age", Values: []string{"1"}, Requirement: "x"}, false},
+		{"no values", Rule{Kind: "one_of", Field: "year", Requirement: "x"}, false},
+		{"unknown value", Rule{Kind: "one_of", Field: "year", Values: []string{"9"}, Requirement: "x"}, false},
+		{"minimum of 0", Rule{Kind: "min_gpa", Requirement: "x"}, false},
+		{"minimum over 9", Rule{Kind: "min_gpa", Minimum: 9.1, Requirement: "x"}, false},
+		{"unknown question", Rule{Kind: "yes", Question: "age", Requirement: "x"}, false},
+	}
+
+	for _, test := range tests {
+		t.Run(test.name, func(t *testing.T) {
+			err := test.rule.validate(testCatalog())
+			if (err == nil) != test.valid {
+				t.Errorf("validate error = %v, want valid = %t", err, test.valid)
+			}
+		})
+	}
+}
