@@ -592,6 +592,149 @@
         "Your application should mention community volunteering or leadership."
       ],
       "preferences": []
+    },
+    {
+      "id": "beer-knight-scholarship",
+      "name": "Beer-Knight Scholarship",
+      "amount": "Varies",
+      "deadline": "February 15 - April 30",
+      "documents": [
+        "Online in-course scholarship application",
+        "Any supporting documents it asks for, emailed to incourse@uvic.ca by April 30"
+      ],
+      "url": "https://www.uvic.ca/safa/scholarships/in-course-scholarships/beer-knight-scholarship.php",
+      "checkedOn": "2026-12-14",
+      "rules": [
+        {
+          "kind": "one_of",
+          "field": "faculty",
+          "values": [
+            "engineering_cs",
+            "science"
+          ],
+          "requirement": "You need to be in Engineering and Computer Science or in Science."
+        },
+        {
+          "kind": "one_of",
+          "field": "year",
+          "values": [
+            "2",
+            "3",
+            "4"
+          ],
+          "requirement": "You need to be continuing in second, third or fourth year."
+        },
+        {
+          "kind": "yes",
+          "question": "bc_born_raised",
+          "requirement": "You need to have been born and raised in B.C."
+        },
+        {
+          "kind": "yes",
+          "question": "financial_need",
+          "requirement": "You need to have financial need."
+        }
+      ],
+      "checkYourself": [
+        "It goes to an academically outstanding student studying science, technology, engineering or math."
+      ],
+      "conditions": [
+        "In-course awards normally need at least 12.0 units (10.5 graded) in two of the three terms of the previous May to April year.",
+        "The award rotates between the two faculties."
+      ],
+      "preferences": [
+        "A woman student, when it is awarded in Science."
+      ]
+    },
+    {
+      "id": "bob-worth-economics-award",
+      "name": "Bob Worth Award in Economics",
+      "amount": "At least $2,500",
+      "deadline": "February 15 - April 30",
+      "documents": [
+        "Online in-course scholarship application",
+        "Any supporting documents it asks for, emailed to incourse@uvic.ca by April 30"
+      ],
+      "url": "https://www.uvic.ca/safa/scholarships/in-course-scholarships/bob-worth-award-economics.php",
+      "checkedOn": "2026-12-14",
+      "rules": [
+        {
+          "kind": "one_of",
+          "field": "program",
+          "values": [
+            "economics"
+          ],
+          "requirement": "You need to be in the Department of Economics."
+        },
+        {
+          "kind": "one_of",
+          "field": "year",
+          "values": [
+            "3"
+          ],
+          "requirement": "You need to be entering third year."
+        },
+        {
+          "kind": "min_gpa",
+          "minimum": 5.5,
+          "requirement": "You need a GPA of at least 5.5 (9-point scale)."
+        },
+        {
+          "kind": "yes",
+          "question": "financial_need",
+          "requirement": "You need to have financial need."
+        }
+      ],
+      "checkYourself": [
+        "You need to have completed COM 240.",
+        "You need a strong interest in a career in business."
+      ],
+      "conditions": [
+        "In-course awards normally need at least 12.0 units (10.5 graded) in two of the three terms of the previous May to April year."
+      ],
+      "preferences": []
+    },
+    {
+      "id": "international-scholars-impact-award",
+      "name": "International Scholars Impact Award",
+      "amount": "At least $10,000",
+      "deadline": "December 1 - February 15",
+      "documents": [
+        "One-page (500 word) essay, emailed to entrance@uvic.ca",
+        "Reference letter from someone not related to you, emailed by them to entrance@uvic.ca"
+      ],
+      "url": "https://www.uvic.ca/safa/scholarships/entrance-scholarships/international-scholars-impact-award.php",
+      "checkedOn": "2026-12-14",
+      "rules": [
+        {
+          "kind": "one_of",
+          "field": "residency",
+          "values": [
+            "international"
+          ],
+          "requirement": "You need to be an international student."
+        },
+        {
+          "kind": "one_of",
+          "field": "year",
+          "values": [
+            "1"
+          ],
+          "requirement": "You need to be entering first year of an undergraduate degree."
+        },
+        {
+          "kind": "yes",
+          "question": "new_to_uvic",
+          "requirement": "You need to be entering UVic, not already studying there."
+        }
+      ],
+      "checkYourself": [],
+      "conditions": [
+        "Be admitted to UVic.",
+        "Hold a valid study permit.",
+        "Meet UVic's English proficiency requirements."
+      ],
+      "preferences": []
     }
   ]
 }
