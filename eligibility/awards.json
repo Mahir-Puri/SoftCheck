@@ -1,0 +1,142 @@
+{
+  "awards": [
+    {
+      "id": "50th-anniversary-bursary",
+      "name": "50th Anniversary General Undergraduate Bursary Fund",
+      "amount": "Varies",
+      "deadline": "June 1 or October 15",
+      "documents": [
+        "Online general bursary application (one per session covers all general bursaries)",
+        "Budget of your expenses and resources, part of the application"
+      ],
+      "url": "https://www.uvic.ca/safa/bursaries/50th-anniversary-general-undergraduate-bursary-fund.php",
+      "checkedOn": "2026-12-14",
+      "rules": [
+        {
+          "kind": "one_of",
+          "field": "residency",
+          "values": [
+            "domestic"
+          ],
+          "requirement": "You need to be a Canadian citizen or permanent resident."
+        },
+        {
+          "kind": "yes",
+          "question": "max_student_loans",
+          "requirement": "You need to be receiving the maximum full-time Canadian government student loans and grants."
+        },
+        {
+          "kind": "yes",
+          "question": "financial_need",
+          "requirement": "You need to have financial need."
+        },
+        {
+          "kind": "min_gpa",
+          "minimum": 2.0,
+          "requirement": "Continuing students need a GPA of at least 2.0 (9-point scale) in their previous session.",
+          "newStudentsExempt": true
+        }
+      ],
+      "checkYourself": [],
+      "conditions": [
+        "Stay registered in at least 4.5 units in the term you get the bursary (3.0 with a permanent disability), for at least 12 consecutive weeks."
+      ],
+      "preferences": []
+    },
+    {
+      "id": "uvss-child-care-bursary",
+      "name": "UVSS Student-Parent Child Care Bursary",
+      "amount": "Varies",
+      "deadline": "September 30, January 31, and May 31",
+      "documents": [
+        "UVSS Student-Parent Child Care Bursary application, sent to finaid@uvic.ca",
+        "Child care receipts for the application period"
+      ],
+      "url": "https://www.uvic.ca/safa/bursaries/uvss-student-parent-child-care-bursary.php",
+      "checkedOn": "2026-12-14",
+      "rules": [
+        {
+          "kind": "yes",
+          "question": "pays_child_care",
+          "requirement": "This bursary only pays child care costs, so you need to have them."
+        },
+        {
+          "kind": "yes",
+          "question": "financial_need",
+          "requirement": "You need to have financial need."
+        }
+      ],
+      "checkYourself": [],
+      "conditions": [
+        "Be registered in at least 3 units of a degree program.",
+        "Pay UVSS fees.",
+        "Need is judged by StudentAid BC standards, counting child care costs not paid from other sources."
+      ],
+      "preferences": []
+    },
+    {
+      "id": "scott-wallace-bursary",
+      "name": "Scott Wallace Bursary",
+      "amount": "Varies",
+      "deadline": "June 1 or October 15",
+      "documents": [
+        "Online general bursary application (one per session covers all general bursaries)",
+        "Budget of your expenses and resources, part of the application"
+      ],
+      "url": "https://www.uvic.ca/safa/bursaries/scott-wallace-bursary.php",
+      "checkedOn": "2026-12-14",
+      "rules": [
+        {
+          "kind": "one_of",
+          "field": "program",
+          "values": [
+            "political_science"
+          ],
+          "requirement": "You need to be majoring in Political Science."
+        },
+        {
+          "kind": "one_of",
+          "field": "year",
+          "values": [
+            "3"
+          ],
+          "requirement": "You need to be a third year student."
+        },
+        {
+          "kind": "yes",
+          "question": "community_involvement",
+          "requirement": "You need to be an active member of campus or community organizations."
+        },
+        {
+          "kind": "one_of",
+          "field": "residency",
+          "values": [
+            "domestic"
+          ],
+          "requirement": "You need to be a Canadian citizen or permanent resident."
+        },
+        {
+          "kind": "yes",
+          "question": "max_student_loans",
+          "requirement": "You need to be receiving the maximum full-time Canadian government student loans and grants."
+        },
+        {
+          "kind": "yes",
+          "question": "financial_need",
+          "requirement": "You need to have financial need."
+        },
+        {
+          "kind": "min_gpa",
+          "minimum": 2.0,
+          "requirement": "Continuing students need a GPA of at least 2.0 (9-point scale) in their previous session.",
+          "newStudentsExempt": true
+        }
+      ],
+      "checkYourself": [],
+      "conditions": [
+        "Stay registered in at least 4.5 units in the term you get the bursary (3.0 with a permanent disability), for at least 12 consecutive weeks."
+      ],
+      "preferences": []
+    }
+  ]
+}
