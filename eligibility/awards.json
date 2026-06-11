@@ -324,6 +324,197 @@
       "preferences": [
         "Students in Mechanical Engineering."
       ]
+    },
+    {
+      "id": "leeder-secondary-bursary",
+      "name": "The Leeder Family Memorial Bursary in Education (Secondary)",
+      "amount": "About half of your Winter Session (September to April) tuition",
+      "deadline": "June 1 or October 15",
+      "documents": [
+        "Online general bursary application (one per session covers all general bursaries)",
+        "Budget of your expenses and resources, part of the application"
+      ],
+      "url": "https://www.uvic.ca/safa/bursaries/the-leeder-family-memorial-bursary-in-education-secondary.php",
+      "checkedOn": "2026-12-14",
+      "rules": [
+        {
+          "kind": "one_of",
+          "field": "program",
+          "values": [
+            "education_secondary"
+          ],
+          "requirement": "You need to be in the secondary Education program."
+        },
+        {
+          "kind": "one_of",
+          "field": "year",
+          "values": [
+            "3",
+            "4"
+          ],
+          "requirement": "You need to be a third or fourth year student."
+        },
+        {
+          "kind": "one_of",
+          "field": "enrolment",
+          "values": [
+            "full_time"
+          ],
+          "requirement": "You need to be a full-time student."
+        },
+        {
+          "kind": "one_of",
+          "field": "residency",
+          "values": [
+            "domestic"
+          ],
+          "requirement": "You need to be a Canadian citizen or permanent resident."
+        },
+        {
+          "kind": "yes",
+          "question": "max_student_loans",
+          "requirement": "You need to be receiving the maximum full-time Canadian government student loans and grants."
+        },
+        {
+          "kind": "yes",
+          "question": "financial_need",
+          "requirement": "You need to have financial need."
+        },
+        {
+          "kind": "min_gpa",
+          "minimum": 2.0,
+          "requirement": "Continuing students need a GPA of at least 2.0 (9-point scale) in their previous session.",
+          "newStudentsExempt": true
+        }
+      ],
+      "checkYourself": [],
+      "conditions": [
+        "Stay registered in at least 4.5 units in the term you get the bursary (3.0 with a permanent disability), for at least 12 consecutive weeks."
+      ],
+      "preferences": [
+        "Students from outside Greater Victoria and the Lower Mainland."
+      ]
+    },
+    {
+      "id": "martin-collis-bursary",
+      "name": "Martin Collis Undergraduate Bursary",
+      "amount": "Varies",
+      "deadline": "June 1 or October 15",
+      "documents": [
+        "Online general bursary application (one per session covers all general bursaries)",
+        "Budget of your expenses and resources, part of the application"
+      ],
+      "url": "https://www.uvic.ca/safa/bursaries/martin-collis-undergraduate-bursary.php",
+      "checkedOn": "2026-12-14",
+      "rules": [
+        {
+          "kind": "yes",
+          "question": "single_parent_caregiver",
+          "requirement": "You need to be a single parent and the primary caregiver of at least one child."
+        },
+        {
+          "kind": "one_of",
+          "field": "residency",
+          "values": [
+            "domestic"
+          ],
+          "requirement": "You need to be a Canadian citizen or permanent resident."
+        },
+        {
+          "kind": "yes",
+          "question": "max_student_loans",
+          "requirement": "You need to be receiving the maximum full-time Canadian government student loans and grants."
+        },
+        {
+          "kind": "yes",
+          "question": "financial_need",
+          "requirement": "You need to have financial need."
+        },
+        {
+          "kind": "min_gpa",
+          "minimum": 2.0,
+          "requirement": "Continuing students need a GPA of at least 2.0 (9-point scale) in their previous session.",
+          "newStudentsExempt": true
+        }
+      ],
+      "checkYourself": [],
+      "conditions": [
+        "Stay registered in at least 4.5 units in the term you get the bursary (3.0 with a permanent disability), for at least 12 consecutive weeks."
+      ],
+      "preferences": [
+        "Students in Recreation and Health Education, Faculty of Health."
+      ]
+    },
+    {
+      "id": "dorset-international-bursary",
+      "name": "Dorset International Student Bursary",
+      "amount": "Varies",
+      "deadline": "Ongoing",
+      "documents": [
+        "Email to finaid@uvic.ca explaining your situation, with supporting documents"
+      ],
+      "url": "https://www.uvic.ca/safa/bursaries/dorset-international-student-bursary.php",
+      "checkedOn": "2026-12-14",
+      "rules": [
+        {
+          "kind": "one_of",
+          "field": "residency",
+          "values": [
+            "international"
+          ],
+          "requirement": "You need to be an international student."
+        },
+        {
+          "kind": "min_gpa",
+          "minimum": 2.0,
+          "requirement": "Continuing students need a GPA of at least 2.0 (9-point scale) in their previous session.",
+          "newStudentsExempt": true
+        }
+      ],
+      "checkYourself": [
+        "You need to be continuing at UVic.",
+        "The page lists this with emergency bursaries, which are for an unexpected emergency during a term you are enrolled in."
+      ],
+      "conditions": [
+        "Stay registered in at least 4.5 units in the term (3.0 with a permanent disability), for at least 12 consecutive weeks."
+      ],
+      "preferences": [
+        "A student from Asia."
+      ]
+    },
+    {
+      "id": "humanities-emergency-bursary",
+      "name": "Faculty of Humanities Emergency Bursary",
+      "amount": "Up to $1,500",
+      "deadline": "Ongoing",
+      "documents": [
+        "Email to finaid@uvic.ca explaining your situation, with supporting documents"
+      ],
+      "url": "https://www.uvic.ca/safa/bursaries/faculty-of-humanities-emergency-bursary.php",
+      "checkedOn": "2026-12-14",
+      "rules": [
+        {
+          "kind": "one_of",
+          "field": "faculty",
+          "values": [
+            "humanities"
+          ],
+          "requirement": "You need to be in the Faculty of Humanities."
+        },
+        {
+          "kind": "min_gpa",
+          "minimum": 2.0,
+          "requirement": "Continuing students need a GPA of at least 2.0 (9-point scale) in their previous session.",
+          "newStudentsExempt": true
+        }
+      ],
+      "checkYourself": [
+        "You need to be facing an unforeseen emergency or circumstance."
+      ],
+      "conditions": [
+        "Be registered in at least 3.0 units in the term, for at least 12 consecutive weeks."
+      ],
+      "preferences": []
     }
   ]
 }
