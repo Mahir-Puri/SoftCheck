@@ -515,6 +515,83 @@
         "Be registered in at least 3.0 units in the term, for at least 12 consecutive weeks."
       ],
       "preferences": []
+    },
+    {
+      "id": "commerce-community-engagement-award",
+      "name": "Commerce Student Society Community Engagement Award",
+      "amount": "$1,000 (three awards)",
+      "deadline": "May 15",
+      "documents": [
+        "Letter of up to 500 words, to the BCom Student Services office (BEC 283) or bcomasst@uvic.ca"
+      ],
+      "url": "https://www.uvic.ca/safa/scholarships/in-course-scholarships/commerce-student-society-community-engagement-award.php",
+      "checkedOn": "2026-12-14",
+      "rules": [
+        {
+          "kind": "one_of",
+          "field": "program",
+          "values": [
+            "bcom"
+          ],
+          "requirement": "You need to be a Bachelor of Commerce student."
+        },
+        {
+          "kind": "yes",
+          "question": "community_involvement",
+          "requirement": "You need to be an active volunteer."
+        }
+      ],
+      "checkYourself": [
+        "Your volunteering must be campus-based, focused on equity, diversity and inclusion, and you must have encouraged others to join in. Course-related or paid work does not count."
+      ],
+      "conditions": [
+        "In-course awards normally need at least 12.0 units (10.5 graded) in two of the three terms of the previous May to April year."
+      ],
+      "preferences": []
+    },
+    {
+      "id": "bit-quill-women-scholarship",
+      "name": "Bit Quill Technologies Scholarship for Women in Computer Science and Software Engineering",
+      "amount": "At least $1,000 (three scholarships)",
+      "deadline": "February 15 - April 30",
+      "documents": [
+        "Online in-course scholarship application",
+        "Any supporting documents it asks for, emailed to incourse@uvic.ca by April 30"
+      ],
+      "url": "https://www.uvic.ca/safa/scholarships/in-course-scholarships/bit-quill-technologies-for-women-csc-seng.php",
+      "checkedOn": "2026-12-14",
+      "rules": [
+        {
+          "kind": "one_of",
+          "field": "program",
+          "values": [
+            "computer_science",
+            "software_engineering"
+          ],
+          "requirement": "You need to be in Computer Science (BSc Major or Honours) or Software Engineering."
+        },
+        {
+          "kind": "one_of",
+          "field": "year",
+          "values": [
+            "2",
+            "3",
+            "4"
+          ],
+          "requirement": "You need to be continuing in second, third or fourth year."
+        },
+        {
+          "kind": "yes",
+          "question": "woman",
+          "requirement": "This scholarship is for women students."
+        }
+      ],
+      "checkYourself": [],
+      "conditions": [
+        "In-course awards normally need at least 12.0 units (10.5 graded) in two of the three terms of the previous May to April year.",
+        "Your application should mention community volunteering or leadership."
+      ],
+      "preferences": []
     }
   ]
 }
