@@ -137,6 +137,193 @@
         "Stay registered in at least 4.5 units in the term you get the bursary (3.0 with a permanent disability), for at least 12 consecutive weeks."
       ],
       "preferences": []
+    },
+    {
+      "id": "engineers-geoscientists-victoria-bursary",
+      "name": "Engineers and Geoscientists BC (Victoria Branch) Bursary",
+      "amount": "Varies",
+      "deadline": "June 1 or October 15",
+      "documents": [
+        "Online general bursary application (one per session covers all general bursaries)",
+        "Budget of your expenses and resources, part of the application"
+      ],
+      "url": "https://www.uvic.ca/safa/bursaries/engineers-and-geoscientists-bc-victoria-branch-bursary.php",
+      "checkedOn": "2026-12-14",
+      "rules": [
+        {
+          "kind": "one_of",
+          "field": "program",
+          "values": [
+            "biomedical_engineering",
+            "civil_engineering",
+            "computer_engineering",
+            "electrical_engineering",
+            "mechanical_engineering",
+            "software_engineering"
+          ],
+          "requirement": "You need to be in an Engineering or Software Engineering program."
+        },
+        {
+          "kind": "one_of",
+          "field": "year",
+          "values": [
+            "2"
+          ],
+          "requirement": "You need to be entering second year."
+        },
+        {
+          "kind": "one_of",
+          "field": "residency",
+          "values": [
+            "domestic"
+          ],
+          "requirement": "You need to be a Canadian citizen or permanent resident."
+        },
+        {
+          "kind": "yes",
+          "question": "max_student_loans",
+          "requirement": "You need to be receiving the maximum full-time Canadian government student loans and grants."
+        },
+        {
+          "kind": "yes",
+          "question": "financial_need",
+          "requirement": "You need to have financial need."
+        },
+        {
+          "kind": "min_gpa",
+          "minimum": 2.0,
+          "requirement": "Continuing students need a GPA of at least 2.0 (9-point scale) in their previous session.",
+          "newStudentsExempt": true
+        }
+      ],
+      "checkYourself": [],
+      "conditions": [
+        "Stay registered in at least 4.5 units in the term you get the bursary (3.0 with a permanent disability), for at least 12 consecutive weeks.",
+        "Academic standing is judged on your first year of Engineering at a B.C. university or community college."
+      ],
+      "preferences": []
+    },
+    {
+      "id": "haji-charania-bursary",
+      "name": "Haji Charania Family Bursary",
+      "amount": "Varies",
+      "deadline": "June 1 or October 15",
+      "documents": [
+        "Online general bursary application (one per session covers all general bursaries)",
+        "Budget of your expenses and resources, part of the application"
+      ],
+      "url": "https://www.uvic.ca/safa/bursaries/haji-charania-family-bursary.php",
+      "checkedOn": "2026-12-14",
+      "rules": [
+        {
+          "kind": "one_of",
+          "field": "program",
+          "values": [
+            "civil_engineering",
+            "mechanical_engineering",
+            "chemistry",
+            "biology"
+          ],
+          "requirement": "You need a declared major in Civil Engineering, Mechanical Engineering, Chemistry or Biology."
+        },
+        {
+          "kind": "one_of",
+          "field": "year",
+          "values": [
+            "3",
+            "4"
+          ],
+          "requirement": "You need to be entering third or fourth year."
+        },
+        {
+          "kind": "one_of",
+          "field": "residency",
+          "values": [
+            "domestic"
+          ],
+          "requirement": "You need to be a Canadian citizen or permanent resident."
+        },
+        {
+          "kind": "yes",
+          "question": "max_student_loans",
+          "requirement": "You need to be receiving the maximum full-time Canadian government student loans and grants."
+        },
+        {
+          "kind": "yes",
+          "question": "financial_need",
+          "requirement": "You need to have financial need."
+        },
+        {
+          "kind": "min_gpa",
+          "minimum": 2.0,
+          "requirement": "Continuing students need a GPA of at least 2.0 (9-point scale) in their previous session.",
+          "newStudentsExempt": true
+        }
+      ],
+      "checkYourself": [],
+      "conditions": [
+        "Stay registered in at least 4.5 units in the term you get the bursary (3.0 with a permanent disability), for at least 12 consecutive weeks."
+      ],
+      "preferences": []
+    },
+    {
+      "id": "alan-wong-bursary",
+      "name": "Alan Wong Memorial Bursary in Engineering",
+      "amount": "Varies",
+      "deadline": "June 1 or October 15",
+      "documents": [
+        "Online general bursary application (one per session covers all general bursaries)",
+        "Budget of your expenses and resources, part of the application"
+      ],
+      "url": "https://www.uvic.ca/safa/bursaries/alan-wong-memorial-bursary-in-engineering.php",
+      "checkedOn": "2026-12-14",
+      "rules": [
+        {
+          "kind": "one_of",
+          "field": "faculty",
+          "values": [
+            "engineering_cs"
+          ],
+          "requirement": "You need to be in the Faculty of Engineering."
+        },
+        {
+          "kind": "yes",
+          "question": "north_island_high_school",
+          "requirement": "You need to have gone to high school in a northern Vancouver Island community (Campbell River and north)."
+        },
+        {
+          "kind": "one_of",
+          "field": "residency",
+          "values": [
+            "domestic"
+          ],
+          "requirement": "You need to be a Canadian citizen or permanent resident."
+        },
+        {
+          "kind": "yes",
+          "question": "max_student_loans",
+          "requirement": "You need to be receiving the maximum full-time Canadian government student loans and grants."
+        },
+        {
+          "kind": "yes",
+          "question": "financial_need",
+          "requirement": "You need to have financial need."
+        },
+        {
+          "kind": "min_gpa",
+          "minimum": 2.0,
+          "requirement": "Continuing students need a GPA of at least 2.0 (9-point scale) in their previous session.",
+          "newStudentsExempt": true
+        }
+      ],
+      "checkYourself": [],
+      "conditions": [
+        "Stay registered in at least 4.5 units in the term you get the bursary (3.0 with a permanent disability), for at least 12 consecutive weeks.",
+        "The official page says 'Faculty of Engineering'. If you are in Computer Science, ask Student Awards whether you count."
+      ],
+      "preferences": [
+        "Students in Mechanical Engineering."
+      ]
     }
   ]
 }
