@@ -1,6 +1,11 @@
 package eligibility
 
-import "testing"
+import (
+	"encoding/json"
+	"slices"
+	"strings"
+	"testing"
+)
 
 // realChecker loads the embedded data files and stops the test if they have
 // any mistake.
@@ -89,5 +94,37 @@ func TestCheckGroupsRealAwards(t *testing.T) {
 				t.Errorf("%s is in %s, want %s", test.award, got, test.want)
 			}
 		})
+	}
+}
+
+// TestCheckExplainsResults confirms that a ruled-out award states why, and
+// that every award appears exactly once.
+func TestCheckExplainsResults(t *testing.T) {
+	checker := realChecker(t)
+	results, err := checker.Check(engineeringAnswers())
+	if err != nil {
+		t.Fatalf("Check: %v", err)
+	}
+
+	total := len(results.Likely) + len(results.Check) + len(results.NotEligible)
+	if total != len(checker.awards) {
+		t.Errorf("results hold %d awards, want %d", total, len(checker.awards))
+	}
+
+	_, result := groupOf(results, "dorset-international-bursary")
+	want := []string{"You need to be an international student."}
+	if !slices.Equal(result.Reasons, want) {
+		t.Errorf("reasons = %v, want %v", result.Reasons, want)
+	}
+	if len(result.Checks) != 0 {
+		t.Errorf("a ruled-out award lists checks: %v", result.Checks)
+	}
+
+	body, err := json.Marshal(results)
+	if err != nil {
+		t.Fatalf("Marshal: %v", err)
+	}
+	if strings.Contains(string(body), "null") {
+		t.Errorf("response JSON contains null: %s", body)
 	}
 }
