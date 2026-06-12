@@ -1,0 +1,93 @@
+package eligibility
+
+import "testing"
+
+// realChecker loads the embedded data files and stops the test if they have
+// any mistake.
+func realChecker(t *testing.T) *Checker {
+	t.Helper()
+	checker, err := Default()
+	if err != nil {
+		t.Fatalf("Default: %v", err)
+	}
+	return checker
+}
+
+// engineeringAnswers returns a domestic second year software engineering
+// student who has answered yes to the money questions.
+func engineeringAnswers() Answers {
+	yes := true
+	return Answers{
+		Faculty:   "engineering_cs",
+		Program:   "software_engineering",
+		Year:      "2",
+		GPA:       "5_5_to_6",
+		Residency: "domestic",
+		Enrolment: "full_time",
+		Optional:  map[string]*bool{"financial_need": &yes, "max_student_loans": &yes},
+	}
+}
+
+// groupOf returns the name of the group that holds an award and that award's
+// result, so tests can assert on both.
+func groupOf(results Results, id string) (string, Result) {
+	groups := map[string][]Result{
+		"likely":      results.Likely,
+		"check":       results.Check,
+		"notEligible": results.NotEligible,
+	}
+	for name, group := range groups {
+		for _, result := range group {
+			if result.ID == id {
+				return name, result
+			}
+		}
+	}
+	return "missing", Result{}
+}
+
+// TestCheckGroupsRealAwards follows a few students through the real data and
+// confirms where particular awards land.
+func TestCheckGroupsRealAwards(t *testing.T) {
+	yes, no := true, false
+	tests := []struct {
+		name   string
+		change func(*Answers)
+		award  string
+		want   string
+	}{
+		{"all rules met", nil, "engineers-geoscientists-victoria-bursary", "likely"},
+		{"one year too high", func(a *Answers) { a.Year = "3" }, "engineers-geoscientists-victoria-bursary", "notEligible"},
+		{"computer science is not listed", func(a *Answers) { a.Program = "computer_science" }, "engineers-geoscientists-victoria-bursary", "notEligible"},
+		{"skipped question", func(a *Answers) { a.Optional = nil }, "engineers-geoscientists-victoria-bursary", "check"},
+		{"answered no", func(a *Answers) { a.Optional["max_student_loans"] = &no }, "50th-anniversary-bursary", "notEligible"},
+		{"criteria a form cannot judge", func(a *Answers) { a.Optional["bc_born_raised"] = &yes }, "beer-knight-scholarship", "check"},
+		{"international student new to UVic", func(a *Answers) {
+			a.Residency, a.Year, a.GPA = "international", "1", "none"
+			a.Optional["new_to_uvic"] = &yes
+		}, "international-scholars-impact-award", "likely"},
+		{"GPA below 5.5", func(a *Answers) {
+			a.Faculty, a.Program, a.Year, a.GPA = "social_sciences", "economics", "3", "4_to_5"
+		}, "bob-worth-economics-award", "notEligible"},
+		{"GPA at 5.5", func(a *Answers) {
+			a.Faculty, a.Program, a.Year = "social_sciences", "economics", "3"
+		}, "bob-worth-economics-award", "check"},
+	}
+
+	checker := realChecker(t)
+	for _, test := range tests {
+		t.Run(test.name, func(t *testing.T) {
+			answers := engineeringAnswers()
+			if test.change != nil {
+				test.change(&answers)
+			}
+			results, err := checker.Check(answers)
+			if err != nil {
+				t.Fatalf("Check: %v", err)
+			}
+			if got, _ := groupOf(results, test.award); got != test.want {
+				t.Errorf("%s is in %s, want %s", test.award, got, test.want)
+			}
+		})
+	}
+}
