@@ -2,6 +2,7 @@ package eligibility
 
 import (
 	"encoding/json"
+	"errors"
 	"slices"
 	"strings"
 	"testing"
@@ -128,3 +129,37 @@ func TestCheckExplainsResults(t *testing.T) {
 		t.Errorf("response JSON contains null: %s", body)
 	}
 }
+
+// TestCheckRejectsBadAnswers covers each way answers can be invalid.
+func TestCheckRejectsBadAnswers(t *testing.T) {
+	yes := true
+	tests := []struct {
+		name   string
+		change func(*Answers)
+		want   string
+	}{
+		{"missing faculty", func(a *Answers) { a.Faculty = "" }, "faculty is required"},
+		{"unknown faculty", func(a *Answers) { a.Faculty = "magic" }, "faculty has an unknown value"},
+		{"program from another faculty", func(a *Answers) { a.Program = "economics" }, "program has an unknown value"},
+		{"unknown year", func(a *Answers) { a.Year = "6" }, "year has an unknown value"},
+		{"unknown GPA band", func(a *Answers) { a.GPA = "11" }, "gpa has an unknown value"},
+		{"missing residency", func(a *Answers) { a.Residency = "" }, "residency is required"},
+		{"unknown enrolment", func(a *Answers) { a.Enrolment = "sometimes" }, "enrolment has an unknown value"},
+		{"unknown optional question", func(a *Answers) { a.Optional["height"] = &yes }, "unknown question"},
+		{"null optional answer", func(a *Answers) { a.Optional["woman"] = nil }, "must be true or false"},
+	}
+
+	checker := realChecker(t)
+	for _, test := range tests {
+		t.Run(test.name, func(t *testing.T) {
+			answers := engineeringAnswers()
+			test.change(&answers)
+			_, err := checker.Check(answers)
+			var invalid InvalidAnswersError
+			if !errors.As(err, &invalid) || !strings.Contains(invalid.Message, test.want) {
+				t.Errorf("error = %v, want InvalidAnswersError containing %q", err, test.want)
+			}
+		})
+	}
+}
+
