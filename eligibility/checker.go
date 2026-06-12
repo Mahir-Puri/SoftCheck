@@ -126,3 +126,61 @@ func validateAwards(awards []Award, catalog Catalog) error {
 	}
 	return nil
 }
+
+// Check validates the answers and sorts every award into a group, keeping the
+// order of awards.json within each group. It stores nothing.
+func (checker *Checker) Check(answers Answers) (Results, error) {
+	if err := checker.catalog.validate(answers); err != nil {
+		return Results{}, err
+	}
+	results := Results{Likely: []Result{}, Check: []Result{}, NotEligible: []Result{}}
+	for _, award := range checker.awards {
+		result := checker.checkAward(award, answers)
+		if len(result.Reasons) > 0 {
+			results.NotEligible = append(results.NotEligible, result)
+		} else if len(result.Checks) > 0 {
+			results.Check = append(results.Check, result)
+		} else {
+			results.Likely = append(results.Likely, result)
+		}
+	}
+	return results, nil
+}
+
+// checkAward runs one award's rules. A failed rule becomes a reason; an
+// undecided rule becomes something to check. A ruled-out award lists no checks.
+func (checker *Checker) checkAward(award Award, answers Answers) Result {
+	result := Result{
+		ID:          award.ID,
+		Name:        award.Name,
+		Amount:      award.Amount,
+		Deadline:    award.Deadline,
+		Documents:   copyList(award.Documents),
+		URL:         award.URL,
+		CheckedOn:   award.CheckedOn,
+		Reasons:     []string{},
+		Checks:      []string{},
+		Conditions:  copyList(award.Conditions),
+		Preferences: copyList(award.Preferences),
+	}
+	for _, rule := range award.Rules {
+		switch rule.evaluate(answers, checker.catalog) {
+		case notMet:
+			result.Reasons = append(result.Reasons, rule.Requirement)
+		case unknown:
+			result.Checks = append(result.Checks, "Your answers can't settle this: "+rule.Requirement)
+		}
+	}
+	if len(result.Reasons) > 0 {
+		result.Checks = []string{}
+		return result
+	}
+	result.Checks = append(result.Checks, award.CheckYourself...)
+	return result
+}
+
+// copyList returns a copy that is never nil, so the JSON response always
+// holds an array and callers cannot change the loaded award.
+func copyList(items []string) []string {
+	return append([]string{}, items...)
+}
