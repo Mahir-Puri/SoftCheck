@@ -163,3 +163,30 @@ func TestCheckRejectsBadAnswers(t *testing.T) {
 	}
 }
 
+// TestEveryQuestionIsUsed keeps the form honest: each optional question, and
+// each field the form requires, must matter to at least one award.
+func TestEveryQuestionIsUsed(t *testing.T) {
+	checker := realChecker(t)
+	used := map[string]bool{}
+	for _, award := range checker.awards {
+		for _, rule := range award.Rules {
+			switch rule.Kind {
+			case "one_of":
+				used[rule.Field] = true
+			case "min_gpa":
+				used["gpa"] = true
+			case "yes":
+				used[rule.Question] = true
+			}
+		}
+	}
+
+	wanted := []string{"faculty", "program", "year", "gpa", "residency", "enrolment"}
+	wanted = append(wanted, optionIDs(checker.catalog.Optional)...)
+	for _, question := range wanted {
+		if !used[question] {
+			t.Errorf("no award uses the %q question", question)
+		}
+	}
+}
+
