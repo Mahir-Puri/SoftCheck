@@ -190,3 +190,34 @@ func TestEveryQuestionIsUsed(t *testing.T) {
 	}
 }
 
+// TestNewRejectsBadData covers mistakes someone could make when editing the
+// JSON files.
+func TestNewRejectsBadData(t *testing.T) {
+	good := `{"id":"a","name":"A","url":"https://www.uvic.ca/a","checkedOn":"2026-01-31"}`
+	tests := []struct {
+		name   string
+		awards string
+		want   string
+	}{
+		{"not JSON", `{`, "unexpected EOF"},
+		{"misspelled field", `{"awards":[{"id":"a","nmae":"A"}]}`, "unknown field"},
+		{"no awards", `{"awards":[]}`, "no awards"},
+		{"missing name", `{"awards":[{"id":"a"}]}`, "missing its id or name"},
+		{"duplicate id", `{"awards":[` + good + `,` + good + `]}`, "duplicate"},
+		{"link off uvic.ca", `{"awards":[{"id":"a","name":"A","url":"https://example.com"}]}`, "url must be"},
+		{"bad date", `{"awards":[{"id":"a","name":"A","url":"https://www.uvic.ca/a","checkedOn":"today"}]}`, "checkedOn"},
+		{"bad rule", `{"awards":[{"id":"a","name":"A","url":"https://www.uvic.ca/a","checkedOn":"2026-01-31","rules":[{"kind":"nope","requirement":"x"}]}]}`, "unknown rule kind"},
+	}
+
+	for _, test := range tests {
+		t.Run(test.name, func(t *testing.T) {
+			_, err := New(questionsJSON, []byte(test.awards))
+			if err == nil || !strings.Contains(err.Error(), test.want) {
+				t.Errorf("error = %v, want one containing %q", err, test.want)
+			}
+		})
+	}
+	if _, err := New([]byte(`{`), awardsJSON); err == nil {
+		t.Error("bad questions JSON was accepted")
+	}
+}
