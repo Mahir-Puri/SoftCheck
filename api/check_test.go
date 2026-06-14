@@ -44,6 +44,7 @@ func TestHandler(t *testing.T) {
 		{"unknown value", "POST", jsonType, strings.Replace(validBody, "humanities", "magic", 1), 400, "faculty has an unknown value"},
 		{"exactly at the size limit", "POST", jsonType, padTo(maxBodyBytes), 200, `"likely"`},
 		{"one byte over the limit", "POST", jsonType, padTo(maxBodyBytes + 1), 413, "larger than"},
+		{"oversized and not JSON", "POST", jsonType, strings.Repeat("a", maxBodyBytes+1), 413, "larger than"},
 	}
 
 	for _, test := range tests {

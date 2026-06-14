@@ -2,6 +2,7 @@
 package handler
 
 import (
+	"bytes"
 	"encoding/json"
 	"errors"
 	"fmt"
@@ -60,24 +61,29 @@ func Handler(w http.ResponseWriter, r *http.Request) {
 // empty when the answers were read.
 func readAnswers(body io.Reader) (eligibility.Answers, int, string) {
 	answers := eligibility.Answers{}
-	decoder := json.NewDecoder(body)
-	decoder.DisallowUnknownFields()
-	err := decoder.Decode(&answers)
-	if err == nil {
-		// Anything after the first object means the body is not what it claims.
-		_, err = decoder.Token()
-		if errors.Is(err, io.EOF) {
-			return answers, http.StatusOK, ""
-		}
-		if err == nil {
-			err = errors.New("extra data")
-		}
-	}
 
+	// Read everything first, so an oversized body is reported as oversized
+	// even when it is not JSON at all.
+	data, err := io.ReadAll(body)
 	var tooLarge *http.MaxBytesError
 	if errors.As(err, &tooLarge) {
 		return answers, http.StatusRequestEntityTooLarge, fmt.Sprintf("request body is larger than %d bytes", maxBodyBytes)
 	}
+	if err != nil {
+		return answers, http.StatusBadRequest, "request body could not be read"
+	}
+
+	decoder := json.NewDecoder(bytes.NewReader(data))
+	decoder.DisallowUnknownFields()
+	err = decoder.Decode(&answers)
+	if err == nil {
+		// Anything after the first object means the body is not what it claims.
+		if _, extra := decoder.Token(); errors.Is(extra, io.EOF) {
+			return answers, http.StatusOK, ""
+		}
+		return answers, http.StatusBadRequest, "request body must be a single JSON object"
+	}
+
 	var wrongType *json.UnmarshalTypeError
 	if errors.As(err, &wrongType) && wrongType.Field != "" {
 		return answers, http.StatusBadRequest, wrongType.Field + " has the wrong type"
