@@ -1,4 +1,5 @@
 import catalog from '../eligibility/questions.json';
+import type { Option } from './types';
 
 export { catalog };
 
@@ -14,6 +15,21 @@ export type CheckRequest = Record<RequiredField, string> & {
 };
 
 export type FieldErrors = Partial<Record<RequiredField, string>>;
+
+export const steps: { title: string; fields: RequiredField[] }[] = [
+  { title: 'Your program', fields: ['faculty', 'program', 'year'] },
+  { title: 'Your standing', fields: ['gpa', 'residency', 'enrolment'] },
+  { title: 'Optional questions', fields: [] },
+];
+
+const missingMessages: Record<RequiredField, string> = {
+  faculty: 'Choose your faculty.',
+  program: 'Choose your program.',
+  year: 'Choose your year of study.',
+  gpa: 'Choose your GPA range.',
+  residency: 'Choose domestic or international.',
+  enrolment: 'Choose full-time or part-time.',
+};
 
 /**
  * Returns a form with nothing filled in. The app uses it on first load and
@@ -48,4 +64,27 @@ export function setField(draft: Draft, field: RequiredField, value: string): Dra
  */
 export function setOptional(draft: Draft, question: string, choice: OptionalChoice): Draft {
   return { ...draft, optional: { ...draft.optional, [question]: choice } };
+}
+
+/**
+ * Lists the programs to offer for a faculty. The list is empty until a
+ * faculty has been chosen.
+ */
+export function programsFor(facultyId: string): Option[] {
+  const faculty = catalog.faculties.find((candidate) => candidate.id === facultyId);
+  return faculty ? faculty.programs : [];
+}
+
+/**
+ * Returns a message for each unanswered question on one step. An empty
+ * object means the student can move on.
+ */
+export function validateStep(draft: Draft, stepIndex: number): FieldErrors {
+  const errors: FieldErrors = {};
+  for (const field of steps[stepIndex].fields) {
+    if (draft[field] === '') {
+      errors[field] = missingMessages[field];
+    }
+  }
+  return errors;
 }
