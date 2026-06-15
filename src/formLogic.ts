@@ -88,3 +88,18 @@ export function validateStep(draft: Draft, stepIndex: number): FieldErrors {
   }
   return errors;
 }
+
+/**
+ * Turns the finished form into the body for POST /api/check. Skipped
+ * optional questions are left out, so the server treats them as unanswered.
+ */
+export function buildRequest(draft: Draft): CheckRequest {
+  const optional: Record<string, boolean> = {};
+  for (const [question, choice] of Object.entries(draft.optional)) {
+    if (choice !== 'skip') {
+      optional[question] = choice === 'yes';
+    }
+  }
+  const { faculty, program, year, gpa, residency, enrolment } = draft;
+  return { faculty, program, year, gpa, residency, enrolment, optional };
+}
