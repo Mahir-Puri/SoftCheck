@@ -1,7 +1,12 @@
 import {
+  buildRequest,
   catalog,
+  emptyDraft,
   programsFor,
   setField,
+  setOptional,
+  steps,
+  validateStep,
   type Draft,
 } from './formLogic';
 
@@ -51,5 +56,38 @@ describe('programsFor', () => {
     for (const faculty of catalog.faculties) {
       expect(programsFor(faculty.id).length).toBeGreaterThan(0);
     }
+  });
+});
+
+describe('validateStep', () => {
+  it.each([
+    [0, ['faculty', 'program', 'year']],
+    [1, ['gpa', 'residency', 'enrolment']],
+    [2, []],
+  ])('asks for the missing answers on step %i', (stepIndex, expected) => {
+    expect(Object.keys(validateStep(emptyDraft(), stepIndex))).toEqual(expected);
+  });
+
+  it('passes every step once the required questions are answered', () => {
+    steps.forEach((_, stepIndex) => {
+      expect(validateStep(filledDraft(), stepIndex)).toEqual({});
+    });
+  });
+});
+
+describe('buildRequest', () => {
+  it('sends yes and no as booleans and leaves out skipped questions', () => {
+    let draft = filledDraft();
+    draft = setOptional(draft, 'financial_need', 'yes');
+    draft = setOptional(draft, 'woman', 'no');
+    draft = setOptional(draft, 'bc_born_raised', 'skip');
+
+    expect(buildRequest(draft).optional).toEqual({ financial_need: true, woman: false });
+  });
+
+  it('sends the required answers and nothing else', () => {
+    expect(Object.keys(buildRequest(emptyDraft())).sort()).toEqual(
+      ['enrolment', 'faculty', 'gpa', 'optional', 'program', 'residency', 'year'],
+    );
   });
 });
