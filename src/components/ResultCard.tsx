@@ -45,7 +45,7 @@ export default function ResultCard({ result }: { result: Result }) {
           <span className="visually-hidden"> for {result.name} (opens in a new tab)</span>
         </a>
       </p>
-      <p className="hint">Details copied from that page on {result.checkedOn}.</p>
+      <p className="hint">Checked against that page on {result.checkedOn}.</p>
     </article>
   );
 }

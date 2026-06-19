@@ -54,7 +54,7 @@ a {
   min-width: 0;
 }
 
-.field > label,
+.field > label:not(.choice),
 legend {
   display: block;
   margin-bottom: 0.25rem;
