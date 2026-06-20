@@ -95,3 +95,67 @@ npm run test:e2e    # Cypress; starts the app itself, so stop `npm run dev` firs
 
 The first Cypress run needs the Cypress binary, which `npm ci` downloads.
 `.github/workflows/ci.yml` runs all of the above on GitHub.
+
+## Deploy to Vercel
+
+1. Put this repository on GitHub.
+2. In Vercel, choose **Add New**, then **Project**, and import the repository.
+3. Keep the defaults. `vercel.json` already selects the Vite preset, and there
+   are no environment variables to set. The root directory is the repository
+   root.
+4. Press **Deploy**.
+5. Send the `curl` request above to `https://your-app.vercel.app/api/check` and
+   check that you get the three groups back.
+6. Add the live link and a screenshot to the top of this file.
+
+Vercel builds the Go file in `api/` with its Go runtime, which Vercel labels
+Beta. The Go version comes from `go.mod`.
+
+## Add an award
+
+Add an entry to the `awards` list in `eligibility/awards.json`. Copy facts only
+from the award's official page, and leave a field empty (`""` or `[]`) if the
+page does not say.
+
+```json
+{
+  "id": "short-unique-name",
+  "name": "Name as written on the page",
+  "amount": "",
+  "deadline": "",
+  "documents": [],
+  "url": "https://www.uvic.ca/...",
+  "checkedOn": "2026-12-14",
+  "rules": [],
+  "checkYourself": [],
+  "conditions": [],
+  "preferences": []
+}
+```
+
+- `rules` decide the group. Each has a `requirement` sentence that students see.
+- `checkYourself` holds requirements a form cannot judge. Any entry here keeps
+  the award out of "Likely eligible".
+- `conditions` and `preferences` are shown on the card only.
+
+There are three kinds of rule:
+
+```json
+{ "kind": "one_of", "field": "year", "values": ["3", "4"], "requirement": "..." }
+{ "kind": "min_gpa", "minimum": 5.5, "requirement": "..." }
+{ "kind": "yes", "question": "financial_need", "requirement": "..." }
+```
+
+`one_of` works on `faculty`, `program`, `year`, `residency` and `enrolment`.
+`min_gpa` also accepts `"newStudentsExempt": true`, for rules that only bind
+continuing students: a first year student with no GPA yet then passes.
+
+If the award needs a program or a yes/no question that does not exist yet, add it
+to `eligibility/questions.json`. The form picks it up with no code change.
+
+Then run `npm test`. It fails on misspelled fields, unknown values and yes/no
+questions that no award uses. A new *kind* of rule needs code in
+`eligibility/rules.go` and tests for it.
+
+General bursaries share the same conditions. Their document list comes from
+UVic's [bursary programs page](https://www.uvic.ca/safa/bursaries/about/index.php).
