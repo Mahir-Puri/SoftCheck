@@ -59,3 +59,39 @@ not save or log your answers.
 
 There is no database. On Vercel, `api/check.go` runs as a serverless function.
 On your computer, `cmd/devserver` runs the same handler.
+
+## Run it locally
+
+You need Go 1.26 or newer and Node 24. No Vercel account is needed.
+
+```sh
+npm ci
+npm run dev
+```
+
+Open http://127.0.0.1:5173. The API listens on port 8080. If that port is taken,
+use `API_PORT=8090 npm run dev`.
+
+To call the API yourself while it is running:
+
+```sh
+curl -X POST http://127.0.0.1:8080/api/check \
+  -H 'Content-Type: application/json' \
+  -d '{"faculty":"engineering_cs","program":"software_engineering","year":"2","gpa":"5_5_to_6","residency":"domestic","enrolment":"full_time","optional":{"financial_need":true,"max_student_loans":true}}'
+```
+
+The allowed values are the `id` fields in `eligibility/questions.json`. Leave a
+question out of `optional` to skip it. Unknown fields, unknown values and bodies
+over 4096 bytes are rejected.
+
+## Test it
+
+```sh
+npm run typecheck   # TypeScript
+npm run build       # production build of the frontend
+npm test            # Go tests and Jest tests
+npm run test:e2e    # Cypress; starts the app itself, so stop `npm run dev` first
+```
+
+The first Cypress run needs the Cypress binary, which `npm ci` downloads.
+`.github/workflows/ci.yml` runs all of the above on GitHub.
