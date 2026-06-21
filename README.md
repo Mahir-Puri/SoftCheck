@@ -1,8 +1,6 @@
 # SoftCheck
 
-**Live link:** _add after the first deploy_
-
-**Screenshot:** _add after the first deploy_
+[Open SoftCheck](https://soft-check.vercel.app/)
 
 SoftCheck is an unofficial web app for University of Victoria undergraduates. You
 answer a few questions and it shows which of 15 scholarships and bursaries you
@@ -104,9 +102,9 @@ The first Cypress run needs the Cypress binary, which `npm ci` downloads.
    are no environment variables to set. The root directory is the repository
    root.
 4. Press **Deploy**.
-5. Send the `curl` request above to `https://your-app.vercel.app/api/check` and
-   check that you get the three groups back.
-6. Add the live link and a screenshot to the top of this file.
+5. Send the `curl` request above to your deployed `/api/check` endpoint and
+   check that you get the three groups back. The live SoftCheck endpoint is
+   `https://soft-check.vercel.app/api/check`.
 
 Vercel builds the Go file in `api/` with its Go runtime, which Vercel labels
 Beta. The Go version comes from `go.mod`.
