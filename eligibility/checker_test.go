@@ -130,7 +130,8 @@ func TestCheckExplainsResults(t *testing.T) {
 	}
 }
 
-// TestCheckRejectsBadAnswers covers each way answers can be invalid.
+// TestCheckRejectsBadAnswers covers each way answers can be invalid and
+// confirms the error names the problem.
 func TestCheckRejectsBadAnswers(t *testing.T) {
 	yes := true
 	tests := []struct {
