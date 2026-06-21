@@ -34,6 +34,9 @@ not save or log your answers.
   [scholarships](https://webfilters.uvic.ca/scholarships) and
   [bursaries](https://webfilters.uvic.ca/bursaries).
 - Award details were read from uvic.ca on 2026-12-14. They can change.
+- The document list for general bursaries comes from UVic's
+  [bursary programs page](https://www.uvic.ca/safa/bursaries/about/index.php),
+  not from each award's own page.
 - Requirement text is paraphrased in plain language.
 - It is for undergraduates. Law and graduate programs are not listed.
 
@@ -91,7 +94,6 @@ npm test            # Go tests and Jest tests
 npm run test:e2e    # Cypress; starts the app itself, so stop `npm run dev` first
 ```
 
-The first Cypress run needs the Cypress binary, which `npm ci` downloads.
 `.github/workflows/ci.yml` runs all of the above on GitHub.
 
 ## Deploy to Vercel
@@ -102,9 +104,8 @@ The first Cypress run needs the Cypress binary, which `npm ci` downloads.
    are no environment variables to set. The root directory is the repository
    root.
 4. Press **Deploy**.
-5. Send the `curl` request above to your deployed `/api/check` endpoint and
-   check that you get the three groups back. The live SoftCheck endpoint is
-   `https://soft-check.vercel.app/api/check`.
+5. Send the `curl` request above to `https://your-app.vercel.app/api/check` and
+   check that you get the three groups back.
 
 Vercel builds the Go file in `api/` with its Go runtime, which Vercel labels
 Beta. The Go version comes from `go.mod`.
@@ -154,6 +155,3 @@ to `eligibility/questions.json`. The form picks it up with no code change.
 Then run `npm test`. It fails on misspelled fields, unknown values and yes/no
 questions that no award uses. A new *kind* of rule needs code in
 `eligibility/rules.go` and tests for it.
-
-General bursaries share the same conditions. Their document list comes from
-UVic's [bursary programs page](https://www.uvic.ca/safa/bursaries/about/index.php).
